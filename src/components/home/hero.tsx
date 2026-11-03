@@ -1,11 +1,11 @@
 'use client'
 
 import { useState, useRef } from 'react'
-import Image from 'next/image'
 import useSound from 'use-sound'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import About from './about'
 import AnimationContainer from '../global/animation-container'
+import SacredGeometry from './sacred-geometry'
 import { useSoundContext } from '@/context/sound-context'
 
 /**
@@ -131,17 +131,10 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* Right Side: Image & Button */}
+        {/* Right Side: Sacred Geometry & Button */}
         <div className="flex flex-col items-center md:flex-1">
-          <div className="relative mb-6 h-48 w-48 overflow-hidden rounded-full md:h-64 md:w-64 lg:h-80 lg:w-80">
-            <Image
-              src="/assets/stranger_head.png"
-              alt="Priyanshu - a developer and creative thinker based in India"
-              fill
-              className="object-cover"
-              priority
-              loading="eager"
-            />
+          <div className="mb-6">
+            <SacredGeometry />
           </div>
 
           <AnimationContainer animation="scaleUp" delay={2} className="inline-block">

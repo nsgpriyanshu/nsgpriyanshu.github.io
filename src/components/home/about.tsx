@@ -23,6 +23,7 @@ import {
 import { FaGithub } from 'react-icons/fa'
 import { featuredProjects } from '@/constants/projects'
 import { motion } from 'framer-motion'
+import MagneticTechBadge from '@/components/ui/magnetic-tech-badge'
 
 interface AboutProps {
   onClose: () => void
@@ -57,68 +58,84 @@ export default function About({ onClose }: AboutProps) {
             <DialogTitle className="text-foreground text-3xl font-bold">Skills</DialogTitle>
           </DialogHeader>
 
-          <div className="text-muted-foreground mt-4 space-y-6 text-2xl">
+          <div className="text-muted-foreground mt-4 space-y-5 text-2xl">
             <div>
-              <p className="text-primary mb-2 text-center text-sm font-semibold">Languages</p>
-              <div className="flex flex-wrap justify-center gap-4">
-                {[SiTypescript, SiJavascript, SiPython, SiC, SiHtml5, SiCss].map((Icon, i) => (
-                  <motion.div whileHover={{ scale: 1.2 }} key={i}>
-                    <Icon className="hover:text-primary transition-colors" />
-                  </motion.div>
+              <p className="text-primary mb-2.5 text-center text-xs font-semibold uppercase tracking-wider">
+                Languages
+              </p>
+              <div className="flex flex-wrap justify-center gap-3">
+                {[
+                  { name: 'TypeScript', icon: SiTypescript },
+                  { name: 'JavaScript', icon: SiJavascript },
+                  { name: 'Python', icon: SiPython },
+                  { name: 'C', icon: SiC },
+                  { name: 'HTML5', icon: SiHtml5 },
+                  { name: 'CSS3', icon: SiCss },
+                ].map(item => (
+                  <MagneticTechBadge key={item.name} name={item.name} icon={item.icon} />
                 ))}
               </div>
             </div>
 
             <div>
-              <p className="text-primary mb-2 text-center text-sm font-semibold">Frontend</p>
-              <div className="flex justify-center gap-4">
-                {[SiReact, SiNextdotjs].map((Icon, i) => (
-                  <motion.div whileHover={{ scale: 1.2 }} key={i}>
-                    <Icon className="hover:text-primary transition-colors" />
-                  </motion.div>
+              <p className="text-primary mb-2.5 text-center text-xs font-semibold uppercase tracking-wider">
+                Frontend
+              </p>
+              <div className="flex justify-center gap-3">
+                {[
+                  { name: 'React', icon: SiReact },
+                  { name: 'Next.js', icon: SiNextdotjs },
+                ].map(item => (
+                  <MagneticTechBadge key={item.name} name={item.name} icon={item.icon} />
                 ))}
               </div>
             </div>
 
             <div>
-              <p className="text-primary mb-2 text-center text-sm font-semibold">Backend</p>
-              <div className="flex justify-center gap-4">
-                <motion.div whileHover={{ scale: 1.2 }}>
-                  <SiNodedotjs className="hover:text-primary transition-colors" />
-                </motion.div>
+              <p className="text-primary mb-2.5 text-center text-xs font-semibold uppercase tracking-wider">
+                Backend
+              </p>
+              <div className="flex justify-center gap-3">
+                <MagneticTechBadge name="Node.js" icon={SiNodedotjs} />
               </div>
             </div>
 
             <div>
-              <p className="text-primary mb-2 text-center text-sm font-semibold">UI / Motion</p>
-              <div className="flex justify-center gap-4">
-                {[SiShadcnui, SiFramer, SiHeroui].map((Icon, i) => (
-                  <motion.div whileHover={{ scale: 1.2 }} key={i}>
-                    <Icon className="hover:text-primary transition-colors" />
-                  </motion.div>
+              <p className="text-primary mb-2.5 text-center text-xs font-semibold uppercase tracking-wider">
+                UI / Motion
+              </p>
+              <div className="flex justify-center gap-3">
+                {[
+                  { name: 'shadcn/ui', icon: SiShadcnui },
+                  { name: 'Framer Motion', icon: SiFramer },
+                  { name: 'HeroUI', icon: SiHeroui },
+                ].map(item => (
+                  <MagneticTechBadge key={item.name} name={item.name} icon={item.icon} />
                 ))}
               </div>
             </div>
 
             <div>
-              <p className="text-primary mb-2 text-center text-sm font-semibold">Database</p>
-              <div className="flex justify-center gap-4">
-                {[SiSupabase, SiMysql, SiPostgresql].map((Icon, i) => (
-                  <motion.div whileHover={{ scale: 1.2 }} key={i}>
-                    <Icon className="hover:text-primary transition-colors" />
-                  </motion.div>
+              <p className="text-primary mb-2.5 text-center text-xs font-semibold uppercase tracking-wider">
+                Database
+              </p>
+              <div className="flex justify-center gap-3">
+                {[
+                  { name: 'Supabase', icon: SiSupabase },
+                  { name: 'MySQL', icon: SiMysql },
+                  { name: 'PostgreSQL', icon: SiPostgresql },
+                ].map(item => (
+                  <MagneticTechBadge key={item.name} name={item.name} icon={item.icon} />
                 ))}
               </div>
             </div>
 
             <div>
-              <p className="text-primary mb-2 text-center text-sm font-semibold">
+              <p className="text-primary mb-2.5 text-center text-xs font-semibold uppercase tracking-wider">
                 CI / Integration
               </p>
-              <div className="flex justify-center gap-4">
-                <motion.div whileHover={{ scale: 1.2 }}>
-                  <SiGit className="hover:text-primary transition-colors" />
-                </motion.div>
+              <div className="flex justify-center gap-3">
+                <MagneticTechBadge name="Git" icon={SiGit} />
               </div>
             </div>
           </div>

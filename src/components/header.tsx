@@ -5,6 +5,7 @@ import { useSoundContext } from '@/context/sound-context'
 import { ModeToggle } from './global/theme-toggle'
 import { navigationLinks } from '@/constants/link'
 import AnimationContainer from './global/animation-container'
+import StatusBeacon from './global/status-beacon'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
 
@@ -64,17 +65,20 @@ export default function Header() {
           aria-label="Main navigation"
         >
           <div className="flex flex-col items-start gap-2">
-            <motion.div
-              className="text-muted-foreground text-sm"
-              whileHover={reduce ? {} : { x: 2 }}
-              role="status"
-              aria-live="polite"
-            >
-              Based in{' '}
-              <span className="text-foreground decoration-muted underline underline-offset-4">
-                India
-              </span>
-            </motion.div>
+            <div className="flex items-center gap-2">
+              <motion.div
+                className="text-muted-foreground text-sm"
+                whileHover={reduce ? {} : { x: 2 }}
+                role="status"
+                aria-live="polite"
+              >
+                Based in{' '}
+                <span className="text-foreground decoration-muted underline underline-offset-4">
+                  India
+                </span>
+              </motion.div>
+              <StatusBeacon />
+            </div>
 
             <ModeToggle />
 
