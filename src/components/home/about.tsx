@@ -8,7 +8,6 @@ import {
   SiC,
   SiHtml5,
   SiCss,
-  SiTailwindcss,
   SiNodedotjs,
   SiMysql,
   SiSupabase,
@@ -22,7 +21,6 @@ import {
 } from 'react-icons/si'
 import { FaGithub } from 'react-icons/fa'
 import { featuredProjects } from '@/constants/projects'
-import { motion } from 'framer-motion'
 import MagneticTechBadge from '@/components/ui/magnetic-tech-badge'
 
 interface AboutProps {
@@ -42,11 +40,11 @@ export default function About({ onClose }: AboutProps) {
               {' '}
               Hey there! I’m <span className="text-primary font-medium">ŊʂƓ PRIYANSHU</span>, a
               B.Tech CSE student and the CEO of{' '}
-              <span className="text-primary font-semibold">Creator's World</span> — a creative space
+              <span className="text-primary font-semibold">Creator&apos;s World</span> — a creative space
               for creative people. I enjoy building clean, functional, and beautiful websites, and
-              yes, I usually do it with the help of AI. I’m being honest because that’s how I actually work — combining
-              logic, creativity, and AI-assisted development to make great things. I work with{' '}
-              <span className="text-primary font-semibold">Next.js</span>,{' '}
+              yes, I usually do it with the help of AI. I’m being honest because that’s how I
+              actually work — combining logic, creativity, and AI-assisted development to make great
+              things. I work with <span className="text-primary font-semibold">Next.js</span>,{' '}
               <span className="text-primary font-semibold">Tailwind CSS</span>, and{' '}
               <span className="text-primary font-semibold">TypeScript</span>, and I’ve built Discord
               bots, developer tools, and open-source projects. Let’s connect, collaborate, and
@@ -60,7 +58,7 @@ export default function About({ onClose }: AboutProps) {
 
           <div className="text-muted-foreground mt-4 space-y-5 text-2xl">
             <div>
-              <p className="text-primary mb-2.5 text-center text-xs font-semibold uppercase tracking-wider">
+              <p className="text-primary mb-2.5 text-center text-xs font-semibold tracking-wider uppercase">
                 Languages
               </p>
               <div className="flex flex-wrap justify-center gap-3">
@@ -78,7 +76,7 @@ export default function About({ onClose }: AboutProps) {
             </div>
 
             <div>
-              <p className="text-primary mb-2.5 text-center text-xs font-semibold uppercase tracking-wider">
+              <p className="text-primary mb-2.5 text-center text-xs font-semibold tracking-wider uppercase">
                 Frontend
               </p>
               <div className="flex justify-center gap-3">
@@ -92,7 +90,7 @@ export default function About({ onClose }: AboutProps) {
             </div>
 
             <div>
-              <p className="text-primary mb-2.5 text-center text-xs font-semibold uppercase tracking-wider">
+              <p className="text-primary mb-2.5 text-center text-xs font-semibold tracking-wider uppercase">
                 Backend
               </p>
               <div className="flex justify-center gap-3">
@@ -101,7 +99,7 @@ export default function About({ onClose }: AboutProps) {
             </div>
 
             <div>
-              <p className="text-primary mb-2.5 text-center text-xs font-semibold uppercase tracking-wider">
+              <p className="text-primary mb-2.5 text-center text-xs font-semibold tracking-wider uppercase">
                 UI / Motion
               </p>
               <div className="flex justify-center gap-3">
@@ -116,7 +114,7 @@ export default function About({ onClose }: AboutProps) {
             </div>
 
             <div>
-              <p className="text-primary mb-2.5 text-center text-xs font-semibold uppercase tracking-wider">
+              <p className="text-primary mb-2.5 text-center text-xs font-semibold tracking-wider uppercase">
                 Database
               </p>
               <div className="flex justify-center gap-3">
@@ -131,7 +129,7 @@ export default function About({ onClose }: AboutProps) {
             </div>
 
             <div>
-              <p className="text-primary mb-2.5 text-center text-xs font-semibold uppercase tracking-wider">
+              <p className="text-primary mb-2.5 text-center text-xs font-semibold tracking-wider uppercase">
                 CI / Integration
               </p>
               <div className="flex justify-center gap-3">

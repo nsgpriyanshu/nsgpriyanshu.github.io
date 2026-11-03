@@ -88,9 +88,9 @@ export default function StatusBeacon() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 2, scale: 0.95 }}
           transition={{ duration: 0.15 }}
-          className="pointer-events-none absolute top-full left-0 z-50 mt-1.5 whitespace-nowrap rounded-md border border-neutral-200/80 bg-white/90 px-2 py-1 text-[11px] font-medium text-neutral-800 shadow-lg backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/90 dark:text-neutral-200"
+          className="pointer-events-none absolute top-full left-0 z-50 mt-1.5 rounded-md border border-neutral-200/80 bg-white/90 px-2 py-1 text-[11px] font-medium whitespace-nowrap text-neutral-800 shadow-lg backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/90 dark:text-neutral-200"
         >
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 mr-1.5 align-middle" />
+          <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 align-middle" />
           UTC+5:30 · Open to collaborate
         </motion.div>
       )}

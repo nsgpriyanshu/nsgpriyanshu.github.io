@@ -98,11 +98,11 @@ export default function MagneticTechBadge({ icon: Icon, name }: MagneticTechBadg
         }
         whileHover={reduce ? {} : { scale: 1.12, z: 20 }}
         whileTap={reduce ? {} : { scale: 0.94 }}
-        className="group relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-neutral-200/90 bg-neutral-50/80 p-2.5 shadow-[0_4px_12px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,1)] backdrop-blur-md transition-shadow duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary md:h-12 md:w-12 md:rounded-2xl dark:border-neutral-800/90 dark:bg-neutral-900/60 dark:shadow-[0_6px_16px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.12)]"
+        className="group focus-visible:ring-primary relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-neutral-200/90 bg-neutral-50/80 p-2.5 shadow-[0_4px_12px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,1)] backdrop-blur-md transition-shadow duration-300 focus:outline-none focus-visible:ring-2 md:h-12 md:w-12 md:rounded-2xl dark:border-neutral-800/90 dark:bg-neutral-900/60 dark:shadow-[0_6px_16px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.12)]"
       >
         {/* Dynamic Specular 3D Reflection Layer */}
         <div
-          className="pointer-events-none absolute inset-0 rounded-xl md:rounded-2xl transition-opacity duration-200"
+          className="pointer-events-none absolute inset-0 rounded-xl transition-opacity duration-200 md:rounded-2xl"
           style={{
             background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255,255,255,0.3) 0%, transparent 60%)`,
             opacity: glarePos.opacity,
@@ -110,14 +110,14 @@ export default function MagneticTechBadge({ icon: Icon, name }: MagneticTechBadg
         />
 
         {/* 3D Chamfered Edge Accent */}
-        <div className="pointer-events-none absolute inset-0 rounded-xl md:rounded-2xl border-t border-white/60 dark:border-white/10" />
+        <div className="pointer-events-none absolute inset-0 rounded-xl border-t border-white/60 md:rounded-2xl dark:border-white/10" />
 
         {/* Icon with 3D Depth */}
         <div
-          className="relative z-10 flex items-center justify-center text-neutral-600 transition-colors duration-200 group-hover:text-primary dark:text-neutral-400"
+          className="group-hover:text-primary relative z-10 flex items-center justify-center text-neutral-600 transition-colors duration-200 dark:text-neutral-400"
           style={reduce ? {} : { transform: 'translateZ(10px)' }}
         >
-          <Icon className="h-5 w-5 md:h-6 md:w-6 transition-transform duration-200 group-hover:scale-110" />
+          <Icon className="h-5 w-5 transition-transform duration-200 group-hover:scale-110 md:h-6 md:w-6" />
         </div>
       </motion.div>
 
@@ -129,7 +129,7 @@ export default function MagneticTechBadge({ icon: Icon, name }: MagneticTechBadg
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 2, scale: 0.9 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-neutral-200/90 bg-white/95 px-2 py-0.5 text-[11px] font-mono font-medium text-neutral-800 shadow-md backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/95 dark:text-neutral-200"
+            className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 rounded-md border border-neutral-200/90 bg-white/95 px-2 py-0.5 font-mono text-[11px] font-medium whitespace-nowrap text-neutral-800 shadow-md backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/95 dark:text-neutral-200"
           >
             {name}
             <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 border-x-4 border-t-4 border-x-transparent border-t-white/95 dark:border-t-neutral-950/95" />

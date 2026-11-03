@@ -499,15 +499,12 @@ export default function SacredGeometry() {
         onMouseUp={handleMouseUp}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className="group relative flex h-64 w-64 cursor-grab select-none items-center justify-center active:cursor-grabbing sm:h-72 sm:w-72 md:h-80 md:w-80 lg:h-96 lg:w-96"
+        className="group relative flex h-64 w-64 cursor-grab items-center justify-center select-none active:cursor-grabbing sm:h-72 sm:w-72 md:h-80 md:w-80 lg:h-96 lg:w-96"
         role="region"
         aria-label="3D Sacred Geometry Mathematical Instrument. Drag or click to interact."
       >
         {/* Dynamic Canvas Layer (3D Wireframe + Armillary Gyroscope) */}
-        <canvas
-          ref={canvasRef}
-          className="pointer-events-none absolute inset-0 h-full w-full"
-        />
+        <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 h-full w-full" />
 
         {/* Centerpiece: Framed Avatar Core with Precision Bezel & Crosshairs */}
         {viewMode === 'framed' && (
@@ -519,19 +516,19 @@ export default function SacredGeometry() {
             className="pointer-events-none relative z-10 flex h-36 w-36 items-center justify-center rounded-full sm:h-44 sm:w-44 md:h-52 md:w-52 lg:h-60 lg:w-60"
           >
             {/* Precision Optical Glass Border & Reticle Ring */}
-            <div className="absolute inset-0 rounded-full border border-neutral-300/40 shadow-[0_4px_24px_rgba(0,0,0,0.12),inset_0_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-[2px] transition-all duration-300 group-hover:border-primary/40 dark:border-neutral-700/40 dark:shadow-[0_8px_32px_rgba(0,0,0,0.6)]" />
+            <div className="group-hover:border-primary/40 absolute inset-0 rounded-full border border-neutral-300/40 shadow-[0_4px_24px_rgba(0,0,0,0.12),inset_0_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-[2px] transition-all duration-300 dark:border-neutral-700/40 dark:shadow-[0_8px_32px_rgba(0,0,0,0.6)]" />
 
             {/* Precision Cardinal Crosshairs (Geist Mono tick marks) */}
-            <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 text-[9px] font-mono text-muted-foreground/60">
+            <span className="text-muted-foreground/60 absolute -top-1.5 left-1/2 -translate-x-1/2 font-mono text-[9px]">
               00°
             </span>
-            <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 text-[9px] font-mono text-muted-foreground/60">
+            <span className="text-muted-foreground/60 absolute -bottom-1.5 left-1/2 -translate-x-1/2 font-mono text-[9px]">
               180°
             </span>
-            <span className="absolute top-1/2 -left-2 -translate-y-1/2 text-[9px] font-mono text-muted-foreground/60">
+            <span className="text-muted-foreground/60 absolute top-1/2 -left-2 -translate-y-1/2 font-mono text-[9px]">
               270°
             </span>
-            <span className="absolute top-1/2 -right-2 -translate-y-1/2 text-[9px] font-mono text-muted-foreground/60">
+            <span className="text-muted-foreground/60 absolute top-1/2 -right-2 -translate-y-1/2 font-mono text-[9px]">
               90°
             </span>
 
@@ -558,10 +555,10 @@ export default function SacredGeometry() {
             transition={{ duration: 0.3 }}
             className="pointer-events-none relative z-10 flex flex-col items-center justify-center text-center"
           >
-            <span className="text-[10px] font-mono tracking-widest text-primary/80 uppercase">
+            <span className="text-primary/80 font-mono text-[10px] tracking-widest uppercase">
               φ · 1.618033
             </span>
-            <span className="text-[9px] font-mono tracking-wider text-muted-foreground/60">
+            <span className="text-muted-foreground/60 font-mono text-[9px] tracking-wider">
               Regular Icosahedron · 30E · 12V
             </span>
           </motion.div>
@@ -569,7 +566,7 @@ export default function SacredGeometry() {
 
         {/* Ambient Hover Interaction Hint Pill */}
         <div
-          className={`pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full border border-neutral-200/60 bg-white/70 px-2 py-0.5 text-[10px] font-mono text-neutral-600 shadow-sm backdrop-blur-md transition-opacity duration-300 dark:border-neutral-800/60 dark:bg-neutral-900/70 dark:text-neutral-400 ${
+          className={`pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full border border-neutral-200/60 bg-white/70 px-2 py-0.5 font-mono text-[10px] text-neutral-600 shadow-sm backdrop-blur-md transition-opacity duration-300 dark:border-neutral-800/60 dark:bg-neutral-900/70 dark:text-neutral-400 ${
             isHovered ? 'opacity-90' : 'opacity-0'
           }`}
         >
@@ -578,13 +575,13 @@ export default function SacredGeometry() {
       </div>
 
       {/* Minimal Instrument View Toggle Control */}
-      <div className="mt-2 flex items-center gap-1.5 rounded-full border border-border/60 bg-background/40 p-0.5 backdrop-blur-md">
+      <div className="border-border/60 bg-background/40 mt-2 flex items-center gap-1.5 rounded-full border p-0.5 backdrop-blur-md">
         <button
           onClick={() => {
             setViewMode('framed')
             triggerInteraction()
           }}
-          className={`rounded-full px-3 py-1 text-[11px] font-mono font-medium transition-all ${
+          className={`rounded-full px-3 py-1 font-mono text-[11px] font-medium transition-all ${
             viewMode === 'framed'
               ? 'bg-primary text-primary-foreground shadow-sm'
               : 'text-muted-foreground hover:text-foreground'
@@ -598,7 +595,7 @@ export default function SacredGeometry() {
             setViewMode('geometry')
             triggerInteraction()
           }}
-          className={`rounded-full px-3 py-1 text-[11px] font-mono font-medium transition-all ${
+          className={`rounded-full px-3 py-1 font-mono text-[11px] font-medium transition-all ${
             viewMode === 'geometry'
               ? 'bg-primary text-primary-foreground shadow-sm'
               : 'text-muted-foreground hover:text-foreground'
