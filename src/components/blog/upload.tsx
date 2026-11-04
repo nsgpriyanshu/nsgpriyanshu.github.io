@@ -42,14 +42,6 @@ function generateSlug(title: string): string {
   return encodeURIComponent(sanitized)
 }
 
-function escapeHtmlAttribute(value: string) {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-}
-
 export default function UploadBlogPage() {
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
@@ -189,17 +181,14 @@ export default function UploadBlogPage() {
         imageUrl = supabase.storage.from('gallery').getPublicUrl(imagePath).data.publicUrl
       }
 
-      const contentToPublish = imageUrl
-        ? `<p><img src="${escapeHtmlAttribute(imageUrl)}" alt="${escapeHtmlAttribute(title.trim())}" /></p>${content}`
-        : content
-
       const { error } = await supabase.from('blog').insert([
         {
           title: title.trim(),
           slug,
-          content: contentToPublish,
+          content,
           author_id: user.id,
           tags,
+          thumbnail_url: imageUrl,
         },
       ])
 

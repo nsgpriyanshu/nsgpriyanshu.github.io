@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Input } from '@/components/ui/input'
@@ -25,7 +26,7 @@ interface Blog {
   created_at: string
   tags: string[]
   author_name: string
-  image_url?: string | null
+  thumbnail_url?: string | null
 }
 
 const PAGE_SIZE = 6
@@ -56,6 +57,8 @@ function BlogCard({
 }) {
   const { ref, isInView } = useScrollAnimation({ threshold: 0.15, triggerOnce: true })
   const excerpt = getExcerpt(blog.content)
+  const thumbnailUrl =
+    blog.thumbnail_url || blog.content.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i)?.[1]
 
   return (
     <motion.article
@@ -65,36 +68,58 @@ function BlogCard({
       transition={{ duration: 0.5, delay: index * 0.05 }}
       className="group py-2 transition-transform duration-300 hover:translate-x-1"
     >
-      <div className="text-muted-foreground/70 mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-        <time dateTime={blog.created_at}>{format(new Date(blog.created_at), 'dd MMM yyyy')}</time>
-        <span aria-hidden="true">·</span>
-        <span className="inline-flex items-center gap-1">
-          <Clock className="h-3 w-3" aria-hidden="true" />
-          {readingTimeFromHtml(blog.content)}
-        </span>
-      </div>
-      <h2 className="mb-1 text-xl font-semibold">
-        <Link
-          href={`/blog/${blog.slug}`}
-          className="text-foreground hover:text-primary focus-visible:ring-primary rounded-sm transition-colors focus:outline-none focus-visible:ring-2"
-        >
-          {blog.title}
-        </Link>
-      </h2>
-      <p className="text-muted-foreground mb-2 line-clamp-2 text-sm leading-6">
-        {excerpt || 'Open this article to read more.'}
-      </p>
-      <div className="text-muted-foreground/70 mb-2 flex items-center gap-1 text-xs">
-        By {blog.author_name || 'Anonymous'}
-        <RiVerifiedBadgeFill className="h-3 w-3" aria-hidden="true" />
-      </div>
-      {!!blog.tags.length && (
-        <div className="flex flex-wrap gap-2" aria-label="Post tags">
-          {blog.tags.map(tag => (
-            <MagneticTag key={tag} label={tag} />
-          ))}
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <div className="text-muted-foreground/70 mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+            <time dateTime={blog.created_at}>
+              {format(new Date(blog.created_at), 'dd MMM yyyy')}
+            </time>
+            <span aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1">
+              <Clock className="h-3 w-3" aria-hidden="true" />
+              {readingTimeFromHtml(blog.content)}
+            </span>
+          </div>
+          <h2 className="mb-1 text-xl font-semibold">
+            <Link
+              href={`/blog/${blog.slug}`}
+              className="text-foreground hover:text-primary focus-visible:ring-primary rounded-sm transition-colors focus:outline-none focus-visible:ring-2"
+            >
+              {blog.title}
+            </Link>
+          </h2>
+          <p className="text-muted-foreground mb-2 line-clamp-2 text-sm leading-6">
+            {excerpt || 'Open this article to read more.'}
+          </p>
+          <div className="text-muted-foreground/70 mb-2 flex items-center gap-1 text-xs">
+            By {blog.author_name || 'Anonymous'}
+            <RiVerifiedBadgeFill className="h-3 w-3" aria-hidden="true" />
+          </div>
+          {!!blog.tags.length && (
+            <div className="flex flex-wrap gap-2" aria-label="Post tags">
+              {blog.tags.map(tag => (
+                <MagneticTag key={tag} label={tag} />
+              ))}
+            </div>
+          )}
         </div>
-      )}
+        {thumbnailUrl && (
+          <Link
+            href={`/blog/${blog.slug}`}
+            aria-label={`Read ${blog.title}`}
+            className="relative mt-1 hidden h-20 w-28 shrink-0 overflow-hidden rounded-xl sm:block md:h-24 md:w-36"
+          >
+            <Image
+              src={thumbnailUrl}
+              alt=""
+              fill
+              unoptimized
+              sizes="144px"
+              className="rounded-xl object-cover transition-transform duration-300 hover:scale-105"
+            />
+          </Link>
+        )}
+      </div>
 
       {isAuth && (
         <div className="flex justify-end px-4 pb-3 sm:px-5">

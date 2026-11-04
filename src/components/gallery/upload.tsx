@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
+import MagneticTag from '@/components/ui/magnetic-tag'
 import { ImageUpIcon, Loader2Icon, X } from 'lucide-react'
 import Image from 'next/image'
 import { useAppHaptics } from '@/hooks/use-app-haptics'
@@ -177,15 +177,12 @@ export default function UploadGalleryPage() {
         <ul className="flex flex-wrap gap-2 pt-1" aria-label="Selected image tags">
           {tags.map(tag => (
             <li key={tag}>
-              <Badge
-                variant="secondary"
-                className="hover:bg-primary hover:text-background flex items-center gap-1 text-xs transition"
-              >
-                {tag}
+              <div className="flex items-center gap-1">
+                <MagneticTag label={tag} />
                 <button aria-label={`Remove ${tag} tag`} onClick={() => removeTag(tag)}>
                   <X className="h-3 w-3" aria-hidden="true" />
                 </button>
-              </Badge>
+              </div>
             </li>
           ))}
         </ul>

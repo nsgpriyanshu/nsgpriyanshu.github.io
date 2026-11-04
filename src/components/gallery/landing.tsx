@@ -1,10 +1,10 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
+import MagneticTag from '@/components/ui/magnetic-tag'
 import AnimationContainer from '@/components/global/animation-container'
 import { createClient } from '@/lib/supabase/client'
 import Image from 'next/image'
@@ -216,27 +216,18 @@ export default function LandingPage() {
             role="group"
             aria-label="Filter gallery by tag"
           >
-            <Badge asChild variant={selectedTag === '' ? 'default' : 'outline'}>
-              <button
-                onClick={() => setSelectedTag('')}
-                data-haptic="selection"
-                className="cursor-pointer"
-                aria-pressed={selectedTag === ''}
-              >
-                All
-              </button>
-            </Badge>
+            <MagneticTag
+              label="All"
+              selected={selectedTag === ''}
+              onClick={() => setSelectedTag('')}
+            />
             {allTags.map(tag => (
-              <Badge key={tag} asChild variant={selectedTag === tag ? 'default' : 'outline'}>
-                <button
-                  onClick={() => setSelectedTag(tag)}
-                  data-haptic="selection"
-                  className="cursor-pointer"
-                  aria-pressed={selectedTag === tag}
-                >
-                  {tag}
-                </button>
-              </Badge>
+              <MagneticTag
+                key={tag}
+                label={tag}
+                selected={selectedTag === tag}
+                onClick={() => setSelectedTag(tag)}
+              />
             ))}
           </div>
         </div>
@@ -302,9 +293,7 @@ export default function LandingPage() {
                 </p>
                 <div className="mb-3 flex flex-wrap gap-2">
                   {selectedImage.tags.map(tag => (
-                    <Badge key={tag} variant="secondary">
-                      {tag}
-                    </Badge>
+                    <MagneticTag key={tag} label={tag} />
                   ))}
                 </div>
                 <div className="text-muted-foreground flex items-center gap-2 text-sm">

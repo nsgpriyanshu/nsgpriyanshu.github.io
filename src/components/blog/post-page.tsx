@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, ClockIcon, Copy, PenToolIcon } from 'lucide-react'
 import AnimationContainer from '@/components/global/animation-container'
@@ -20,14 +19,8 @@ export interface BlogPost {
   created_at: string
   author_name: string
   tags: string[]
-  image_url?: string | null
-}
-
-interface RelatedPost {
-  title: string
-  slug: string
-  created_at: string
-  tags: string[]
+  thumbnail_url?: string | null
+  legacyThumbnailInContent?: boolean
 }
 
 function stripMarkup(value: string) {
@@ -47,20 +40,14 @@ function headingId(value: string) {
   )
 }
 
-export default function BlogPostPage({
-  blog,
-  relatedPosts = [],
-}: {
-  blog: BlogPost
-  relatedPosts?: RelatedPost[]
-}) {
+export default function BlogPostPage({ blog }: { blog: BlogPost }) {
   const router = useRouter()
   const [progress, setProgress] = useState(0)
 
   const { headings, contentWithHeadingIds } = useMemo(() => {
     const headings: { id: string; label: string; level: number }[] = []
     const usedIds = new Set<string>()
-    const articleContent = blog.image_url
+    const articleContent = blog.legacyThumbnailInContent
       ? blog.content.replace(/^\s*<p>\s*<img\b[^>]*>\s*<\/p>/i, '')
       : blog.content
     const contentWithHeadingIds = articleContent.replace(
@@ -77,7 +64,7 @@ export default function BlogPostPage({
       },
     )
     return { headings, contentWithHeadingIds }
-  }, [blog.content, blog.image_url])
+  }, [blog.content, blog.legacyThumbnailInContent])
 
   useEffect(() => {
     const updateProgress = () => {
@@ -134,16 +121,19 @@ export default function BlogPostPage({
             Return to Blog
           </button>
 
-          {blog.image_url && (
-            <div className="bg-muted relative mb-6 aspect-[2/1] overflow-hidden rounded-xl">
+          {blog.thumbnail_url && (
+            <div
+              className="bg-muted relative isolate mb-6 aspect-[2/1] overflow-hidden rounded-3xl border border-white/10"
+              style={{ clipPath: 'inset(0 round 1.5rem)' }}
+            >
               <Image
-                src={blog.image_url}
+                src={blog.thumbnail_url}
                 alt=""
                 fill
                 unoptimized
                 priority
                 sizes="(max-width: 768px) 100vw, 768px"
-                className="object-cover"
+                className="scale-[1.03] rounded-3xl object-cover"
               />
             </div>
           )}
@@ -219,29 +209,6 @@ export default function BlogPostPage({
             </span>
           </footer>
         </article>
-
-        {relatedPosts.length > 0 && (
-          <aside className="border-border mt-8 border-t pt-6" aria-labelledby="related-posts-title">
-            <h2 id="related-posts-title" className="text-foreground mb-3 text-lg font-semibold">
-              More to read
-            </h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {relatedPosts.map(post => (
-                <li key={post.slug}>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="border-border hover:border-primary/30 hover:bg-primary/5 block rounded-xl border p-4 transition-colors"
-                  >
-                    <span className="text-foreground font-medium">{post.title}</span>
-                    <span className="text-muted-foreground mt-1 block text-xs">
-                      {format(new Date(post.created_at), 'dd MMM yyyy')}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </aside>
-        )}
       </AnimationContainer>
     </>
   )
