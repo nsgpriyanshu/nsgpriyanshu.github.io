@@ -16,12 +16,29 @@ import {
   DropdownMenuItem,
 } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
+import { createClient } from '@/lib/supabase/client'
+import { toast } from 'sonner'
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024
 
 const handleImageUpload = async (file: File): Promise<string> => {
   if (file.size > MAX_FILE_SIZE) throw new Error('File size exceeds 5MB')
-  return URL.createObjectURL(file)
+  if (!file.type.startsWith('image/')) throw new Error('Choose an image file')
+
+  const supabase = createClient()
+  const extension =
+    file.name
+      .split('.')
+      .pop()
+      ?.replace(/[^a-zA-Z0-9]/g, '') || 'image'
+  const path = `blog/content/${crypto.randomUUID()}.${extension}`
+  const { error } = await supabase.storage.from('gallery').upload(path, file, {
+    contentType: file.type,
+    upsert: false,
+  })
+
+  if (error) throw new Error(`Image upload failed: ${error.message}`)
+  return supabase.storage.from('gallery').getPublicUrl(path).data.publicUrl
 }
 
 interface MenuBarProps {
@@ -144,7 +161,7 @@ const MenuBar = ({ editor }: MenuBarProps) => {
               const url = await handleImageUpload(file)
               editor.chain().focus().setImage({ src: url, alt: file.name }).run()
             } catch (error) {
-              console.error('Upload failed:', error)
+              toast.error(error instanceof Error ? error.message : 'Image upload failed')
             }
           }
         }

@@ -1,14 +1,16 @@
 export function readingTimeFromHtml(html: string, wpm = 200) {
-  if (!html) return '1 min read'
-  // strip HTML tags
+  return `${readingTimeMinutesFromHtml(html, wpm)} min read`
+}
+
+export function readingTimeMinutesFromHtml(html: string, wpm = 200) {
+  if (!html) return 1
   const text = html
     .replace(/<[^>]*>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-  if (!text) return '1 min read'
+  if (!text) return 1
   const words = text.split(' ').length
-  const minutes = Math.max(1, Math.ceil(words / wpm))
-  return `${minutes} min read`
+  return Math.max(1, Math.ceil(words / wpm))
 }
 
 export function readingTimeFromText(textInput: string, wpm = 200) {

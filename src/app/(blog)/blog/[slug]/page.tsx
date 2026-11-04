@@ -37,12 +37,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 155)
+  const coverImage = blog.content.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i)?.[1]
 
   return buildMetadata({
     title: `${blog.title} | ${siteConfig.name}`,
     description: excerpt || `Read ${blog.title} on ${siteConfig.name}.`,
     path: `/blog/${blog.slug}`,
-    image: siteConfig.images.blog,
+    image: coverImage || siteConfig.images.blog,
     keywords: blog.tags,
     type: 'article',
   })
@@ -59,6 +60,29 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 155)
+  const coverImage = blog.content.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i)?.[1]
+
+  const supabase = await createClient()
+  const { data: relatedData, error: relatedError } = await supabase
+    .from('blog')
+    .select('title, slug, created_at, tags')
+    .neq('slug', blog.slug)
+    .order('created_at', { ascending: false })
+    .limit(12)
+
+  if (relatedError) console.error('Related blog posts fetch failed:', relatedError.message)
+
+  const blogTags = Array.isArray(blog.tags) ? blog.tags : []
+  const relatedPosts = (relatedData ?? [])
+    .map(post => ({
+      ...post,
+      tags: Array.isArray(post.tags) ? post.tags : [],
+      sharedTags: Array.isArray(post.tags)
+        ? post.tags.filter(tag => blogTags.includes(tag)).length
+        : 0,
+    }))
+    .sort((a, b) => b.sharedTags - a.sharedTags)
+    .slice(0, 4)
 
   return (
     <>
@@ -83,7 +107,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           keywords: blog.tags.join(', '),
         }}
       />
-      <BlogPostPage blog={blog} />
+      <BlogPostPage
+        blog={{ ...blog, tags: blogTags, image_url: coverImage ?? null }}
+        relatedPosts={relatedPosts}
+      />
     </>
   )
 }

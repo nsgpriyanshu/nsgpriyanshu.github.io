@@ -1,19 +1,21 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import MagneticTag from '@/components/ui/magnetic-tag'
 import AnimationContainer from '@/components/global/animation-container'
 import { format } from 'date-fns'
-import { readingTimeFromHtml } from '@/lib/reading-time'
+import { readingTimeFromHtml, readingTimeMinutesFromHtml } from '@/lib/reading-time'
 import { createClient } from '@/lib/supabase/client'
-import { Trash2, AlertTriangle, X, Check, Clock } from 'lucide-react'
+import { Trash2, AlertTriangle, X, Check, Clock, Search } from 'lucide-react'
 import { RiVerifiedBadgeFill } from 'react-icons/ri'
 import { motion } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { useAppHaptics } from '@/hooks/use-app-haptics'
+import { toast } from 'sonner'
 
 interface Blog {
   id: number
@@ -23,6 +25,22 @@ interface Blog {
   created_at: string
   tags: string[]
   author_name: string
+  image_url?: string | null
+}
+
+const PAGE_SIZE = 6
+
+function getExcerpt(content: string) {
+  return content
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;|&#160;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 function BlogCard({
@@ -36,105 +54,119 @@ function BlogCard({
   isAuth: boolean
   onDelete: () => void
 }) {
-  const router = useRouter()
   const { ref, isInView } = useScrollAnimation({ threshold: 0.15, triggerOnce: true })
+  const excerpt = getExcerpt(blog.content)
 
   return (
-    <motion.div
+    <motion.article
       ref={ref}
-      role="article"
-      aria-labelledby={`blog-title-${blog.id}`}
       initial={{ opacity: 0, y: 20 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
       transition={{ duration: 0.5, delay: index * 0.05 }}
+      className="group py-2 transition-transform duration-300 hover:translate-x-1"
     >
-      <div
-        onClick={() => router.push(`/blog/${blog.slug}`)}
-        onKeyDown={e => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            router.push(`/blog/${blog.slug}`)
-          }
-        }}
-        data-haptic="tap"
-        className="hover:bg-primary/10 cursor-pointer rounded-lg p-2 transition-all duration-300 hover:translate-x-1"
-        role="button"
-        tabIndex={0}
-        aria-label={`Open blog post ${blog.title}`}
-      >
-        <div className="text-muted-foreground/50 mb-2 text-xs">
-          {format(new Date(blog.created_at), 'dd MMM yyyy')} ·{' '}
-          <span className="inline-flex items-center gap-1">
-            <Clock className="text-muted-foreground/80 h-3 w-3" />
-            {readingTimeFromHtml(blog.content)}
-          </span>
-        </div>
-        <h2 id={`blog-title-${blog.id}`} className="text-foreground mb-1 text-xl font-semibold">
+      <div className="text-muted-foreground/70 mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+        <time dateTime={blog.created_at}>{format(new Date(blog.created_at), 'dd MMM yyyy')}</time>
+        <span aria-hidden="true">·</span>
+        <span className="inline-flex items-center gap-1">
+          <Clock className="h-3 w-3" aria-hidden="true" />
+          {readingTimeFromHtml(blog.content)}
+        </span>
+      </div>
+      <h2 className="mb-1 text-xl font-semibold">
+        <Link
+          href={`/blog/${blog.slug}`}
+          className="text-foreground hover:text-primary focus-visible:ring-primary rounded-sm transition-colors focus:outline-none focus-visible:ring-2"
+        >
           {blog.title}
-        </h2>
-        <div className="text-muted-foreground/70 mb-2 flex items-center gap-1 text-xs">
-          By {blog.author_name}
-          <RiVerifiedBadgeFill className="text-muted-foreground/70 h-3 w-3" />
-        </div>
-        <div className="flex flex-wrap gap-2">
+        </Link>
+      </h2>
+      <p className="text-muted-foreground mb-2 line-clamp-2 text-sm leading-6">
+        {excerpt || 'Open this article to read more.'}
+      </p>
+      <div className="text-muted-foreground/70 mb-2 flex items-center gap-1 text-xs">
+        By {blog.author_name || 'Anonymous'}
+        <RiVerifiedBadgeFill className="h-3 w-3" aria-hidden="true" />
+      </div>
+      {!!blog.tags.length && (
+        <div className="flex flex-wrap gap-2" aria-label="Post tags">
           {blog.tags.map(tag => (
-            <Badge key={tag} variant="secondary" className="bg-muted text-muted-foreground text-xs">
-              {tag}
-            </Badge>
+            <MagneticTag key={tag} label={tag} />
           ))}
         </div>
-      </div>
+      )}
 
       {isAuth && (
-        <div className="mt-2 flex justify-end">
+        <div className="flex justify-end px-4 pb-3 sm:px-5">
           <Button
             variant="ghost"
             size="icon"
             className="text-destructive hover:bg-destructive/10"
             aria-label={`Delete blog post ${blog.title}`}
-            onClick={e => {
-              e.stopPropagation()
-              onDelete()
-            }}
+            onClick={onDelete}
           >
             <Trash2 className="h-4 w-4" />
           </Button>
         </div>
       )}
-    </motion.div>
+    </motion.article>
   )
 }
 
 export default function LandingPage() {
-  const supabase = createClient()
+  const supabase = useMemo(() => createClient(), [])
   const router = useRouter()
   const [blogs, setBlogs] = useState<Blog[]>([])
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedTag, setSelectedTag] = useState('')
+  const [sortOrder, setSortOrder] = useState<'newest' | 'oldest' | 'shortest'>('newest')
+  const [page, setPage] = useState(1)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [selectedBlogId, setSelectedBlogId] = useState<number | null>(null)
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
   const { error: hapticError, success: hapticSuccess } = useAppHaptics()
 
   useEffect(() => {
+    let active = true
     const fetchBlogs = async () => {
+      setLoading(true)
+      setLoadError('')
       const { data, error } = await supabase
         .from('blog')
         .select('*')
         .order('created_at', { ascending: false })
 
-      if (!error && data) setBlogs(data)
+      if (!active) return
+      if (error) {
+        console.error('Blog list fetch failed:', error.message)
+        setLoadError('Blog posts could not be loaded. Please try again.')
+      } else {
+        setBlogs(
+          (data ?? []).map(blog => ({
+            ...blog,
+            tags: Array.isArray(blog.tags) ? blog.tags : [],
+          })) as Blog[],
+        )
+      }
+      setLoading(false)
     }
 
     const checkAuth = async () => {
       const {
-        data: { user },
-      } = await supabase.auth.getUser()
-      setIsAuthenticated(!!user)
+        data: { session },
+        error,
+      } = await supabase.auth.getSession()
+      if (error) console.error('Blog editor access check failed:', error.message)
+      if (active) setIsAuthenticated(!!session?.user)
     }
 
-    fetchBlogs()
-    checkAuth()
+    void fetchBlogs()
+    void checkAuth()
+    return () => {
+      active = false
+    }
   }, [supabase])
 
   const handleDelete = async () => {
@@ -144,22 +176,37 @@ export default function LandingPage() {
 
     if (!error) {
       hapticSuccess()
-      setBlogs(prev => prev.filter(blog => blog.id !== selectedBlogId))
+      setBlogs(previous => previous.filter(blog => blog.id !== selectedBlogId))
       setShowDeleteConfirm(false)
       setSelectedBlogId(null)
+      toast.success('Blog post deleted.')
     } else {
       hapticError()
-      console.error('Delete failed:', error.message)
+      toast.error(`Could not delete the blog post: ${error.message}`)
+      console.error('Blog delete failed:', error.message)
     }
   }
 
-  const filteredBlogs = blogs.filter(blog => {
-    const matchesSearch = blog.title.toLowerCase().includes(searchTerm.toLowerCase())
-    const matchesTag = selectedTag ? blog.tags.includes(selectedTag) : true
-    return matchesSearch && matchesTag
-  })
-
   const allTags = Array.from(new Set(blogs.flatMap(blog => blog.tags)))
+  const filteredBlogs = blogs
+    .filter(blog => {
+      const term = searchTerm.trim().toLowerCase()
+      const searchableText = `${blog.title} ${getExcerpt(blog.content)} ${blog.tags.join(' ')}`
+      const matchesSearch = !term || searchableText.toLowerCase().includes(term)
+      const matchesTag = selectedTag ? blog.tags.includes(selectedTag) : true
+      return matchesSearch && matchesTag
+    })
+    .sort((a, b) => {
+      if (sortOrder === 'shortest') {
+        return readingTimeMinutesFromHtml(a.content) - readingTimeMinutesFromHtml(b.content)
+      }
+      const dateDiff = new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+      return sortOrder === 'oldest' ? dateDiff : -dateDiff
+    })
+
+  const pageCount = Math.max(1, Math.ceil(filteredBlogs.length / PAGE_SIZE))
+  const currentPage = Math.min(page, pageCount)
+  const visibleBlogs = filteredBlogs.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
 
   return (
     <section aria-labelledby="blog-list-heading">
@@ -182,75 +229,165 @@ export default function LandingPage() {
           )}
         </div>
 
-        <div className="mb-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-          <Input
-            type="text"
-            placeholder="Search blogs..."
-            aria-label="Search blog posts"
-            value={searchTerm}
-            onChange={e => setSearchTerm(e.target.value)}
-            className="bg-input border-border text-foreground placeholder:text-muted-foreground max-w-md border"
-          />
-          <div
-            className="mt-2 flex flex-wrap gap-2 sm:mt-0"
-            role="group"
-            aria-label="Filter by tag"
-          >
-            <Badge asChild variant={selectedTag === '' ? 'default' : 'outline'}>
-              <button
-                onClick={() => setSelectedTag('')}
-                data-haptic="selection"
-                className="cursor-pointer"
-                aria-pressed={selectedTag === ''}
+        <div className="mb-6 space-y-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative w-full max-w-md">
+              <Search
+                className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
+                aria-hidden="true"
+              />
+              <Input
+                type="search"
+                placeholder="Search title, tags, or content..."
+                aria-label="Search blog posts by title, tags, or content"
+                value={searchTerm}
+                onChange={event => {
+                  setSearchTerm(event.target.value)
+                  setPage(1)
+                }}
+                className="bg-input border-border text-foreground placeholder:text-muted-foreground border pl-9"
+              />
+            </div>
+            <label className="text-muted-foreground flex items-center gap-2 text-sm">
+              Sort
+              <select
+                value={sortOrder}
+                onChange={event => {
+                  setSortOrder(event.target.value as 'newest' | 'oldest' | 'shortest')
+                  setPage(1)
+                }}
+                className="bg-background text-foreground border-border rounded-md border px-3 py-2"
               >
-                All
-              </button>
-            </Badge>
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="shortest">Quick reads</option>
+              </select>
+            </label>
+          </div>
+
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by tag">
+            <MagneticTag
+              label="All"
+              selected={selectedTag === ''}
+              onClick={() => {
+                setSelectedTag('')
+                setPage(1)
+              }}
+            />
             {allTags.map(tag => (
-              <Badge key={tag} asChild variant={selectedTag === tag ? 'default' : 'outline'}>
-                <button
-                  onClick={() => setSelectedTag(tag)}
-                  data-haptic="selection"
-                  className="cursor-pointer"
-                  aria-pressed={selectedTag === tag}
-                >
-                  {tag}
-                </button>
-              </Badge>
+              <MagneticTag
+                key={tag}
+                label={tag}
+                selected={selectedTag === tag}
+                onClick={() => {
+                  setSelectedTag(tag)
+                  setPage(1)
+                }}
+              />
             ))}
           </div>
         </div>
       </AnimationContainer>
 
-      <div className="space-y-6">
-        {filteredBlogs.map((blog, index) => (
-          <div key={blog.id}>
-            <BlogCard
-              blog={blog}
-              index={index}
-              isAuth={isAuthenticated}
-              onDelete={() => {
-                setSelectedBlogId(blog.id)
-                setShowDeleteConfirm(true)
-              }}
-            />
-            {index < filteredBlogs.length - 1 && <hr className="border-primary/10 my-6" />}
+      <p className="text-muted-foreground mb-4 text-sm" aria-live="polite">
+        {loading
+          ? 'Loading posts…'
+          : `${filteredBlogs.length} ${filteredBlogs.length === 1 ? 'post' : 'posts'}`}
+      </p>
+
+      {loadError ? (
+        <div className="text-muted-foreground py-10 text-center" role="alert">
+          <p>{loadError}</p>
+          <Button variant="outline" className="mt-4" onClick={() => window.location.reload()}>
+            Try again
+          </Button>
+        </div>
+      ) : loading ? (
+        <div className="space-y-4" aria-label="Loading blog posts">
+          {[0, 1, 2].map(item => (
+            <div key={item} className="bg-muted h-48 animate-pulse rounded-2xl" />
+          ))}
+        </div>
+      ) : visibleBlogs.length > 0 ? (
+        <>
+          <div className="divide-primary/10 space-y-4 divide-y">
+            {visibleBlogs.map((blog, index) => (
+              <div key={blog.id}>
+                <BlogCard
+                  blog={blog}
+                  index={index}
+                  isAuth={isAuthenticated}
+                  onDelete={() => {
+                    setSelectedBlogId(blog.id)
+                    setShowDeleteConfirm(true)
+                  }}
+                />
+              </div>
+            ))}
           </div>
-        ))}
 
-        {filteredBlogs.length === 0 && (
-          <p className="text-muted-foreground py-8 text-center">No blogs found.</p>
-        )}
-      </div>
+          {pageCount > 1 && (
+            <nav className="mt-8 flex items-center justify-center gap-4" aria-label="Blog pages">
+              <Button
+                variant="outline"
+                onClick={() => setPage(Math.max(1, currentPage - 1))}
+                disabled={currentPage === 1}
+              >
+                Previous
+              </Button>
+              <span className="text-muted-foreground text-sm" aria-live="polite">
+                Page {currentPage} of {pageCount}
+              </span>
+              <Button
+                variant="outline"
+                onClick={() => setPage(Math.min(pageCount, currentPage + 1))}
+                disabled={currentPage === pageCount}
+              >
+                Next
+              </Button>
+            </nav>
+          )}
+        </>
+      ) : (
+        <div className="border-border bg-card/30 rounded-2xl border px-6 py-10 text-center">
+          <h2 className="text-foreground font-medium">
+            {blogs.length === 0 ? 'No posts yet' : 'No posts match your search'}
+          </h2>
+          <p className="text-muted-foreground mt-1 text-sm">
+            {blogs.length === 0
+              ? 'Check back soon for new articles.'
+              : 'Try another search or clear the selected tag.'}
+          </p>
+          {(searchTerm || selectedTag) && (
+            <Button
+              variant="ghost"
+              className="mt-3"
+              onClick={() => {
+                setSearchTerm('')
+                setSelectedTag('')
+                setPage(1)
+              }}
+            >
+              Clear filters
+            </Button>
+          )}
+        </div>
+      )}
 
-      {/* Confirmation Modal */}
       {showDeleteConfirm && (
-        <div className="bg-background/10 fixed inset-0 z-50 flex items-center justify-center">
-          <div className="border-primary/10 bg-primary/10 dark:border-primary/10 dark:bg-background/10 w-96 rounded-2xl border p-6 text-center shadow-lg backdrop-blur-sm md:w-2xl">
+        <div className="bg-background/70 fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-blog-title"
+            className="border-primary/10 bg-background w-full max-w-md rounded-2xl border p-6 text-center shadow-lg"
+          >
             <div className="flex flex-col items-center">
-              <AlertTriangle className="text-destructive mb-4 h-8 w-8" />
-              <h3 className="text-foreground mb-2 text-lg font-semibold">Confirm Delete</h3>
-              <p className="text-muted-foreground/70 mb-6">
+              <AlertTriangle className="text-destructive mb-4 h-8 w-8" aria-hidden="true" />
+              <h3 id="delete-blog-title" className="text-foreground mb-2 text-lg font-semibold">
+                Confirm Delete
+              </h3>
+              <p className="text-muted-foreground mb-6">
                 Are you sure you want to delete this blog?
               </p>
               <div className="flex justify-center gap-4">
@@ -259,7 +396,7 @@ export default function LandingPage() {
                   onClick={() => setShowDeleteConfirm(false)}
                   className="flex items-center gap-1"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" aria-hidden="true" />
                   Cancel
                 </Button>
                 <Button
@@ -267,7 +404,7 @@ export default function LandingPage() {
                   onClick={handleDelete}
                   className="flex items-center gap-1"
                 >
-                  <Check className="h-4 w-4" />
+                  <Check className="h-4 w-4" aria-hidden="true" />
                   Delete
                 </Button>
               </div>

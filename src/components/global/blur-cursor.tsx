@@ -1,8 +1,11 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 
 export default function BlurCursor() {
+  const pathname = usePathname()
+  const isBlogPostPage = /^\/blog\/[^/]+$/.test(pathname)
   const cursorRef = useRef<HTMLDivElement>(null)
   const rafRef = useRef<number | null>(null)
   const moveTimeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -46,8 +49,10 @@ export default function BlurCursor() {
         target.y = rect.top + rect.height / 2
         // compute target size with small padding
         const padding = 10
-        targetSize.w = Math.max(24, rect.width + padding)
-        targetSize.h = Math.max(24, rect.height + padding)
+        const hoverWidth = Math.max(24, rect.width + padding)
+        const hoverHeight = Math.max(24, rect.height + padding)
+        targetSize.w = isBlogPostPage ? Math.min(36, hoverWidth) : hoverWidth
+        targetSize.h = isBlogPostPage ? Math.min(36, hoverHeight) : hoverHeight
         // make cursor less rounded for wide elements
         const borderRadius = rect.width / rect.height > 2 ? '0.5rem' : '9999px'
         cursor.style.borderRadius = borderRadius
@@ -131,7 +136,7 @@ export default function BlurCursor() {
       if (rafRef.current) cancelAnimationFrame(rafRef.current)
       if (moveTimeoutRef.current) clearTimeout(moveTimeoutRef.current)
     }
-  }, [])
+  }, [isBlogPostPage])
 
   return (
     <div
