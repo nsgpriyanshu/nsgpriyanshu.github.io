@@ -2,14 +2,25 @@
 
 import { useState } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import type { ReactNode } from 'react'
 
 interface MagneticTagProps {
   label: string
   selected?: boolean
   onClick?: () => void
+  disabled?: boolean
+  icon?: ReactNode
+  ariaLabel?: string
 }
 
-export default function MagneticTag({ label, selected = false, onClick }: MagneticTagProps) {
+export default function MagneticTag({
+  label,
+  selected = false,
+  onClick,
+  disabled = false,
+  icon,
+  ariaLabel,
+}: MagneticTagProps) {
   const reduce = useReducedMotion()
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 })
   const spring = { damping: 18, stiffness: 220, mass: 0.6 }
@@ -65,7 +76,7 @@ export default function MagneticTag({ label, selected = false, onClick }: Magnet
           selected
             ? 'border-primary/40 bg-primary/15 text-foreground'
             : 'text-muted-foreground border-neutral-200/80 bg-neutral-50/75 dark:border-neutral-700/80 dark:bg-neutral-900/60'
-        } ${onClick ? 'hover:text-primary cursor-pointer' : ''}`}
+        } ${onClick && !disabled ? 'hover:text-primary cursor-pointer' : ''}`}
       >
         <span
           className="pointer-events-none absolute inset-0 transition-opacity duration-200"
@@ -78,13 +89,19 @@ export default function MagneticTag({ label, selected = false, onClick }: Magnet
           <button
             type="button"
             onClick={onClick}
+            aria-label={ariaLabel}
             aria-pressed={selected}
-            className="focus-visible:outline-primary relative z-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
+            disabled={disabled}
+            className="focus-visible:outline-primary relative z-10 inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait"
           >
+            {icon}
             {label}
           </button>
         ) : (
-          <span className="relative z-10">{label}</span>
+          <span className="relative z-10 inline-flex items-center gap-1.5">
+            {icon}
+            {label}
+          </span>
         )}
       </span>
     </motion.span>

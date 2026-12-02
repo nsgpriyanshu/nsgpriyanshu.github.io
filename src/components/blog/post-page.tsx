@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { ArrowLeft, ClockIcon, Copy, PenToolIcon } from 'lucide-react'
 import AnimationContainer from '@/components/global/animation-container'
 import MagneticTag from '@/components/ui/magnetic-tag'
+import BlogLikeButton from '@/components/blog/blog-like-button'
 import { format } from 'date-fns'
 import { readingTimeFromHtml } from '@/lib/reading-time'
 import parse from 'html-react-parser'
@@ -146,15 +147,18 @@ export default function BlogPostPage({ blog }: { blog: BlogPost }) {
               {blog.title}
             </h1>
 
-            {blog.tags.length > 0 && (
-              <ul className="mb-4 flex flex-wrap gap-2" aria-label="Post tags">
-                {blog.tags.map(tag => (
-                  <li key={tag}>
-                    <MagneticTag label={tag} />
-                  </li>
-                ))}
-              </ul>
-            )}
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              {blog.tags.length > 0 && (
+                <ul className="flex flex-wrap gap-2" aria-label="Post tags">
+                  {blog.tags.map(tag => (
+                    <li key={tag}>
+                      <MagneticTag label={tag} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <BlogLikeButton slug={blog.slug} />
+            </div>
 
             <div className="text-muted-foreground mb-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
               <time dateTime={blog.created_at}>

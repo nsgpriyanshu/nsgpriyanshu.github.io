@@ -11,7 +11,7 @@ import AnimationContainer from '@/components/global/animation-container'
 import { format } from 'date-fns'
 import { readingTimeFromHtml, readingTimeMinutesFromHtml } from '@/lib/reading-time'
 import { createClient } from '@/lib/supabase/client'
-import { Trash2, AlertTriangle, X, Check, Clock, Search } from 'lucide-react'
+import { Trash2, AlertTriangle, X, Check, Clock, Search, Heart } from 'lucide-react'
 import { RiVerifiedBadgeFill } from 'react-icons/ri'
 import { motion } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
@@ -44,15 +44,43 @@ function getExcerpt(content: string) {
     .trim()
 }
 
+function parseBlogLikeCounts(value: unknown): Record<string, number> {
+  if (!Array.isArray(value)) {
+    throw new Error('The like-count service returned invalid data.')
+  }
+
+  const counts: Record<string, number> = {}
+  for (const row of value) {
+    if (
+      typeof row !== 'object' ||
+      row === null ||
+      !('blog_slug' in row) ||
+      !('like_count' in row)
+    ) {
+      throw new Error('The like-count service returned invalid data.')
+    }
+
+    const count = Number(row.like_count)
+    if (typeof row.blog_slug !== 'string' || !Number.isSafeInteger(count) || count < 0) {
+      throw new Error('The like-count service returned invalid data.')
+    }
+    counts[row.blog_slug] = count
+  }
+
+  return counts
+}
+
 function BlogCard({
   blog,
   index,
   isAuth,
+  likeCounts,
   onDelete,
 }: {
   blog: Blog
   index: number
   isAuth: boolean
+  likeCounts: Record<string, number>
   onDelete: () => void
 }) {
   const { ref, isInView } = useScrollAnimation({ threshold: 0.15, triggerOnce: true })
@@ -102,6 +130,12 @@ function BlogCard({
               ))}
             </div>
           )}
+          <div className="mt-2">
+            <MagneticTag
+              label={String(likeCounts[blog.slug] ?? 0)}
+              icon={<Heart className="h-3.5 w-3.5 text-[#f10a0a]" aria-hidden="true" />}
+            />
+          </div>
         </div>
         {thumbnailUrl && (
           <Link
@@ -151,6 +185,7 @@ export default function LandingPage() {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
+  const [likeCounts, setLikeCounts] = useState<Record<string, number>>({})
   const { error: hapticError, success: hapticSuccess } = useAppHaptics()
 
   useEffect(() => {
@@ -158,6 +193,7 @@ export default function LandingPage() {
     const fetchBlogs = async () => {
       setLoading(true)
       setLoadError('')
+      setLikeCounts({})
       const { data, error } = await supabase
         .from('blog')
         .select('*')
@@ -168,12 +204,29 @@ export default function LandingPage() {
         console.error('Blog list fetch failed:', error.message)
         setLoadError('Blog posts could not be loaded. Please try again.')
       } else {
-        setBlogs(
-          (data ?? []).map(blog => ({
-            ...blog,
-            tags: Array.isArray(blog.tags) ? blog.tags : [],
-          })) as Blog[],
-        )
+        const posts = (data ?? []).map(blog => ({
+          ...blog,
+          tags: Array.isArray(blog.tags) ? blog.tags : [],
+        })) as Blog[]
+        setBlogs(posts)
+
+        if (posts.length > 0) {
+          const { data: likeData, error: likeError } = await supabase.rpc('get_blog_like_counts')
+          if (!active) return
+          if (likeError) {
+            console.error('Blog like counts fetch failed:', likeError.message)
+            toast.error('Blog likes could not be loaded.')
+          } else {
+            try {
+              setLikeCounts(parseBlogLikeCounts(likeData))
+            } catch (error) {
+              console.error('Blog like counts response was invalid:', error)
+              toast.error('Blog likes could not be loaded.')
+            }
+          }
+        } else {
+          setLikeCounts({})
+        }
       }
       setLoading(false)
     }
@@ -342,6 +395,7 @@ export default function LandingPage() {
                   blog={blog}
                   index={index}
                   isAuth={isAuthenticated}
+                  likeCounts={likeCounts}
                   onDelete={() => {
                     setSelectedBlogId(blog.id)
                     setShowDeleteConfirm(true)
