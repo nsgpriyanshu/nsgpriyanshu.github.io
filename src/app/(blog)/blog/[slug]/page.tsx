@@ -4,6 +4,11 @@ import StructuredData from '@/components/seo/structured-data'
 import BlogPostPage, { type BlogPost } from '@/components/blog/post-page'
 import { absoluteUrl, generateMetadata as buildMetadata, siteConfig } from '@/utils'
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 async function getBlog(slug: string): Promise<BlogPost | null> {
   if (!slug || !/^[a-z0-9-]+$/.test(slug)) return null
 

@@ -3,6 +3,11 @@ import Header from '@/components/header'
 import GoldenSpiralBackground from '@/components/golden-spiral-background'
 import { generateMetadata, siteConfig } from '@/utils'
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 export const metadata = generateMetadata({
   title: `${siteConfig.name} | Home`,
   description:

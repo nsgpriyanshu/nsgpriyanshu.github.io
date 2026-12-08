@@ -2,6 +2,11 @@ import Hero from '@/components/home/hero'
 import StructuredData from '@/components/seo/structured-data'
 import { absoluteUrl, siteConfig } from '@/utils'
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 const Page = () => {
   return (
     <div className="flex max-h-screen flex-col">
