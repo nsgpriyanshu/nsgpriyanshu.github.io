@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Wrapper from '@/components/global/wrapper'
-import AnimationContainer from '@/components/global/animation-container'
+import Wrapper from '@/shared/components/layout/wrapper'
+import AnimationContainer from '@/shared/components/layout/animation-container'
 import { GhostIcon } from '@hugeicons/core-free-icons'
-import HugeIcon from '@/components/ui/huge-icon'
+import HugeIcon from '@/shared/components/ui/huge-icon'
 
 type Ripple = { id: number; x: number; y: number; size: number; visible: boolean }
 

@@ -1,10 +1,5 @@
-import SignUp from '@/components/auth/sign-up'
-import { generateMetadata, siteConfig } from '@/utils'
-
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
+import SignUp from '@/features/auth/components/sign-up'
+import { generateMetadata, siteConfig } from '@/shared/lib'
 
 export const metadata = generateMetadata({
   title: `Sign Up | ${siteConfig.name}`,

@@ -1,19 +1,14 @@
-import BlurCursor from '@/components/global/blur-cursor'
-import HapticsProvider from '@/components/global/haptics-provider'
-import PageTransitionWrapper from '@/components/global/page-transitions'
-import ClickPulse from '@/components/global/click-pulse'
-import { SoundProvider } from '@/context/sound-context'
-import { cn } from '@/lib/utils'
+import BlurCursor from '@/shared/components/layout/blur-cursor'
+import HapticsProvider from '@/shared/components/providers/haptics-provider'
+import PageTransitionWrapper from '@/shared/components/layout/page-transitions'
+import ClickPulse from '@/shared/components/layout/click-pulse'
+import { SoundProvider } from '@/shared/components/providers/sound-context'
+import { cn } from '@/shared/lib/utils'
 import '@/styles/globals.css'
-import { generateMetadata, siteConfig } from '@/utils'
+import { generateMetadata, siteConfig } from '@/shared/lib'
 import { ThemeProvider } from 'next-themes'
 import { Geist_Mono } from 'next/font/google'
 import { Toaster } from 'sonner'
-
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
 
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',

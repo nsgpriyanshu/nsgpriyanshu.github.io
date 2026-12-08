@@ -1,7 +1,7 @@
 'use client'
 
-import Wrapper from '@/components/global/wrapper'
-import { Skeleton } from '@/components/ui/skeleton'
+import Wrapper from '@/shared/components/layout/wrapper'
+import { Skeleton } from '@/shared/components/ui/skeleton'
 
 export default function LoadingPage() {
   return (

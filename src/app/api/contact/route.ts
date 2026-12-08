@@ -40,10 +40,7 @@ export async function POST(request: Request) {
   const image = imageEntry instanceof File && imageEntry.size > 0 ? imageEntry : null
 
   if (!name || name.length > 100) {
-    return Response.json(
-      { error: 'Enter your name (up to 100 characters).' },
-      { status: 400 },
-    )
+    return Response.json({ error: 'Enter your name (up to 100 characters).' }, { status: 400 })
   }
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return Response.json({ error: 'Enter a valid email address.' }, { status: 400 })
@@ -75,7 +72,10 @@ export async function POST(request: Request) {
   try {
     parsedWebhook = new URL(webhookUrl)
   } catch {
-    return Response.json({ error: 'The contact form is not configured correctly.' }, { status: 503 })
+    return Response.json(
+      { error: 'The contact form is not configured correctly.' },
+      { status: 503 },
+    )
   }
   if (
     parsedWebhook.protocol !== 'https:' ||
@@ -83,7 +83,10 @@ export async function POST(request: Request) {
     !parsedWebhook.pathname.startsWith('/api/webhooks/') ||
     !/^\d{17,20}$/.test(discordUserId)
   ) {
-    return Response.json({ error: 'The contact form is not configured correctly.' }, { status: 503 })
+    return Response.json(
+      { error: 'The contact form is not configured correctly.' },
+      { status: 503 },
+    )
   }
 
   const embed: Record<string, unknown> = {
