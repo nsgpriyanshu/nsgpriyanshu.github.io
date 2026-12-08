@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+# [4.1.0](https://github.com/nsgpriyanshu/nsgpriyanshu.github.io/compare/v3.3.0...4.1.0) - (2026-12-08)
+
+## Features
+
+- Implement new feature driven architecture ([0808826](https://github.com/nsgpriyanshu/nsgpriyanshu.github.io/commit/0808826ed311db0afda4749c9d28ecd18812d88c))
+- Next 16 latest for v4 ([51d9fb7](https://github.com/nsgpriyanshu/nsgpriyanshu.github.io/commit/51d9fb7ea4eb17465f570b1ba5342469fab61391))
+- Init void ([f5b0fb4](https://github.com/nsgpriyanshu/nsgpriyanshu.github.io/commit/f5b0fb4f2c35ab689e9cf00bc753ec4fa4442cf9))
+
+## Non Code changes
+
+- Init v4.0.0 ([4fc3452](https://github.com/nsgpriyanshu/nsgpriyanshu.github.io/commit/4fc34522b2f3d5c04424c1ec1af69a08aa03b147))
+
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
 # [3.3.0](https://github.com/nsgpriyanshu/nsgpriyanshu.github.io/compare/3.2.0...3.3.0) - (2026-03-30)
 
 ## Bug Fixes
