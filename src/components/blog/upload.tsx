@@ -8,7 +8,8 @@ import TiptapEditor from './editor'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import MagneticTag from '@/components/ui/magnetic-tag'
-import { CloudUploadIcon, ImagePlus, Loader2Icon, X } from 'lucide-react'
+import { CloudUpload, ImagePlus, LoaderCircle, X } from '@hugeicons/core-free-icons'
+import HugeIcon from '@/components/ui/huge-icon'
 import { useAppHaptics } from '@/hooks/use-app-haptics'
 
 const DRAFT_KEY = 'blog:draft:v1'
@@ -319,7 +320,7 @@ export default function UploadBlogPage() {
               className="absolute top-2 right-2"
               onClick={() => setCoverImage(null)}
             >
-              <X className="h-4 w-4" />
+              <HugeIcon icon={X} className="h-4 w-4" />
             </Button>
           </div>
         )}
@@ -356,7 +357,7 @@ export default function UploadBlogPage() {
                 onClick={() => removeTag(tag)}
                 className="text-muted-foreground hover:text-destructive rounded-full p-1"
               >
-                <X className="h-3 w-3" aria-hidden="true" />
+                <HugeIcon icon={X} className="h-3 w-3" aria-hidden="true" />
               </button>
             </li>
           ))}
@@ -381,15 +382,15 @@ export default function UploadBlogPage() {
       >
         {loading ? (
           <>
-            <Loader2Icon className="h-4 w-4 animate-spin" aria-hidden="true" />
+            <HugeIcon icon={LoaderCircle} className="h-4 w-4 animate-spin" aria-hidden="true" />
             Publishing...
           </>
         ) : (
           <>
             {coverImage ? (
-              <CloudUploadIcon className="h-4 w-4" aria-hidden="true" />
+              <HugeIcon icon={CloudUpload} className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <ImagePlus className="h-4 w-4" aria-hidden="true" />
+              <HugeIcon icon={ImagePlus} className="h-4 w-4" aria-hidden="true" />
             )}
             Publish Blog
           </>

@@ -9,7 +9,8 @@ import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
 import AnimationContainer from '@/components/global/animation-container'
 import Wrapper from '@/components/global/wrapper'
-import { LogIn } from 'lucide-react'
+import { LogIn } from '@hugeicons/core-free-icons'
+import HugeIcon from '@/components/ui/huge-icon'
 import { useAppHaptics } from '@/hooks/use-app-haptics'
 
 export default function SignIn() {
@@ -104,7 +105,7 @@ export default function SignIn() {
                 type="submit"
                 className="bg-primary/10 hover:bg-primary/20 text-foreground border-primary/20 border backdrop-blur-xs transition-colors"
               >
-                <LogIn className="mr-2 h-4 w-4" aria-hidden="true" />
+                <HugeIcon icon={LogIn} className="mr-2 h-4 w-4" aria-hidden="true" />
                 Sign In
               </Button>
             </form>

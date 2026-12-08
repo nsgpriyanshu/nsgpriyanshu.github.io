@@ -158,7 +158,7 @@ images: {
 
 - `framer-motion` (12.18.1) - Used for animations with tree-shaking
 - `next-themes` - Lightweight theme management
-- `lucide-react` - Tree-shakeable icon library
+- `@hugeicons/react` and `@hugeicons/core-free-icons` - Tree-shakeable icon library
 - `react-icons` - Only specific icons imported
 
 #### Recommendations:

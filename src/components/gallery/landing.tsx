@@ -10,7 +10,8 @@ import { createClient } from '@/lib/supabase/client'
 import Image from 'next/image'
 import { format } from 'date-fns'
 import { useRouter } from 'next/navigation'
-import { LucideMapPin, Trash2, AlertTriangle, X, Check } from 'lucide-react'
+import { MapPin, Trash2, AlertTriangle, X, Check } from '@hugeicons/core-free-icons'
+import HugeIcon from '@/components/ui/huge-icon'
 import { RiVerifiedBadgeFill } from 'react-icons/ri'
 import { motion } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
@@ -91,7 +92,7 @@ function GalleryCard({
         <h3 className="text-foreground mb-1 line-clamp-2 text-sm font-semibold">{item.title}</h3>
         {item.location && (
           <div className="text-muted-foreground mb-2 flex items-center gap-1 text-xs">
-            <LucideMapPin className="h-3 w-3 flex-shrink-0" />
+            <HugeIcon icon={MapPin} className="h-3 w-3 flex-shrink-0" />
             <span className="line-clamp-1">{item.location}</span>
           </div>
         )}
@@ -114,7 +115,7 @@ function GalleryCard({
               onDelete(item)
             }}
           >
-            <Trash2 className="h-4 w-4" />
+            <HugeIcon icon={Trash2} className="h-4 w-4" />
           </Button>
         </div>
       )}
@@ -283,7 +284,7 @@ export default function LandingPage() {
                 <h2 className="text-foreground mb-2 text-2xl font-bold">{selectedImage.title}</h2>
                 {selectedImage.location && (
                   <div className="text-muted-foreground mb-3 flex items-center gap-1">
-                    <LucideMapPin className="h-4 w-4" />
+                    <HugeIcon icon={MapPin} className="h-4 w-4" />
                     {selectedImage.location}
                   </div>
                 )}
@@ -316,7 +317,7 @@ export default function LandingPage() {
         <div className="bg-background/10 fixed inset-0 z-50 flex items-center justify-center">
           <div className="border-primary/10 bg-primary/10 dark:border-primary/10 dark:bg-background/10 w-96 rounded-2xl border p-6 text-center shadow-lg backdrop-blur-sm md:w-2xl">
             <div className="flex flex-col items-center">
-              <AlertTriangle className="text-destructive mb-4 h-8 w-8" />
+              <HugeIcon icon={AlertTriangle} className="text-destructive mb-4 h-8 w-8" />
               <h3 className="text-foreground mb-2 text-lg font-semibold">Confirm Delete</h3>
               <p className="text-muted-foreground/70 mb-6">
                 Are you sure you want to delete this image?
@@ -327,7 +328,7 @@ export default function LandingPage() {
                   onClick={() => setConfirmDelete(false)}
                   className="flex items-center gap-1"
                 >
-                  <X className="h-4 w-4" />
+                  <HugeIcon icon={X} className="h-4 w-4" />
                   Cancel
                 </Button>
                 <Button
@@ -335,7 +336,7 @@ export default function LandingPage() {
                   onClick={handleDelete}
                   className="flex items-center gap-1"
                 >
-                  <Check className="h-4 w-4" />
+                  <HugeIcon icon={Check} className="h-4 w-4" />
                   Delete
                 </Button>
               </div>

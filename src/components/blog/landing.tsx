@@ -11,7 +11,8 @@ import AnimationContainer from '@/components/global/animation-container'
 import { format } from 'date-fns'
 import { readingTimeFromHtml, readingTimeMinutesFromHtml } from '@/lib/reading-time'
 import { createClient } from '@/lib/supabase/client'
-import { Trash2, AlertTriangle, X, Check, Clock, Search, Heart } from 'lucide-react'
+import { Trash2, AlertTriangle, X, Check, Clock, Search, Heart } from '@hugeicons/core-free-icons'
+import HugeIcon from '@/components/ui/huge-icon'
 import { RiVerifiedBadgeFill } from 'react-icons/ri'
 import { motion } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
@@ -104,7 +105,7 @@ function BlogCard({
             </time>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1">
-              <Clock className="h-3 w-3" aria-hidden="true" />
+              <HugeIcon icon={Clock} className="h-3 w-3" aria-hidden="true" />
               {readingTimeFromHtml(blog.content)}
             </span>
           </div>
@@ -133,7 +134,13 @@ function BlogCard({
           <div className="mt-2">
             <MagneticTag
               label={String(likeCounts[blog.slug] ?? 0)}
-              icon={<Heart className="h-3.5 w-3.5 text-[#f10a0a]" aria-hidden="true" />}
+              icon={
+                <HugeIcon
+                  icon={Heart}
+                  className="h-3.5 w-3.5 text-[#f10a0a]"
+                  aria-hidden="true"
+                />
+              }
             />
           </div>
         </div>
@@ -164,7 +171,7 @@ function BlogCard({
             aria-label={`Delete blog post ${blog.title}`}
             onClick={onDelete}
           >
-            <Trash2 className="h-4 w-4" />
+            <HugeIcon icon={Trash2} className="h-4 w-4" />
           </Button>
         </div>
       )}
@@ -310,7 +317,8 @@ export default function LandingPage() {
         <div className="mb-6 space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full max-w-md">
-              <Search
+              <HugeIcon
+                icon={Search}
                 className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
                 aria-hidden="true"
               />
@@ -462,7 +470,11 @@ export default function LandingPage() {
             className="border-primary/10 bg-background w-full max-w-md rounded-2xl border p-6 text-center shadow-lg"
           >
             <div className="flex flex-col items-center">
-              <AlertTriangle className="text-destructive mb-4 h-8 w-8" aria-hidden="true" />
+              <HugeIcon
+                icon={AlertTriangle}
+                className="text-destructive mb-4 h-8 w-8"
+                aria-hidden="true"
+              />
               <h3 id="delete-blog-title" className="text-foreground mb-2 text-lg font-semibold">
                 Confirm Delete
               </h3>
@@ -475,7 +487,7 @@ export default function LandingPage() {
                   onClick={() => setShowDeleteConfirm(false)}
                   className="flex items-center gap-1"
                 >
-                  <X className="h-4 w-4" aria-hidden="true" />
+                  <HugeIcon icon={X} className="h-4 w-4" aria-hidden="true" />
                   Cancel
                 </Button>
                 <Button
@@ -483,7 +495,7 @@ export default function LandingPage() {
                   onClick={handleDelete}
                   className="flex items-center gap-1"
                 >
-                  <Check className="h-4 w-4" aria-hidden="true" />
+                  <HugeIcon icon={Check} className="h-4 w-4" aria-hidden="true" />
                   Delete
                 </Button>
               </div>

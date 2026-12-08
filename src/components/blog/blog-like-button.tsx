@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { Heart } from 'lucide-react'
+import { Heart } from '@hugeicons/core-free-icons'
+import HugeIcon from '@/components/ui/huge-icon'
 import MagneticTag from '@/components/ui/magnetic-tag'
 import { createClient } from '@/lib/supabase/client'
 import { useAppHaptics } from '@/hooks/use-app-haptics'
@@ -143,7 +144,8 @@ export default function BlogLikeButton({ slug }: { slug: string }) {
       onClick={toggleLike}
       disabled={(!isReady && !loadError) || isPending}
       icon={
-        <Heart
+        <HugeIcon
+          icon={Heart}
           className={`h-3.5 w-3.5 text-[#f10a0a] ${isLiked ? 'fill-current' : ''}`}
           aria-hidden="true"
         />

@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Wrapper from '@/components/global/wrapper'
 import AnimationContainer from '@/components/global/animation-container'
-import { Ghost } from 'lucide-react'
+import { GhostIcon } from '@hugeicons/core-free-icons'
+import HugeIcon from '@/components/ui/huge-icon'
 
 type Ripple = { id: number; x: number; y: number; size: number; visible: boolean }
 
@@ -135,7 +136,7 @@ export default function NotFound() {
       <AnimationContainer animation="fadeUp" delay={0.2}>
         <div className="bg-primary/5 dark:bg-background/10 w-full max-w-md rounded-3xl px-8 py-8 text-center shadow-xl backdrop-blur-sm">
           <div className="text-muted-foreground/90 mx-auto mb-3 inline-block h-16 w-16 transition-transform hover:scale-110">
-            <Ghost className="h-16 w-16" />
+            <HugeIcon icon={GhostIcon} className="h-16 w-16" aria-hidden="true" />
           </div>
           <h1 className="text-foreground mb-2 text-3xl font-bold">Where did it go?</h1>
           <p className="text-muted-foreground mb-4 text-sm">

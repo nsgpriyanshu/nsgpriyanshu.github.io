@@ -7,7 +7,8 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import MagneticTag from '@/components/ui/magnetic-tag'
-import { ImageUpIcon, Loader2Icon, X } from 'lucide-react'
+import { ImageUpIcon, LoaderCircle, X } from '@hugeicons/core-free-icons'
+import HugeIcon from '@/components/ui/huge-icon'
 import Image from 'next/image'
 import { useAppHaptics } from '@/hooks/use-app-haptics'
 
@@ -180,7 +181,7 @@ export default function UploadGalleryPage() {
               <div className="flex items-center gap-1">
                 <MagneticTag label={tag} />
                 <button aria-label={`Remove ${tag} tag`} onClick={() => removeTag(tag)}>
-                  <X className="h-3 w-3" aria-hidden="true" />
+                  <HugeIcon icon={X} className="h-3 w-3" aria-hidden="true" />
                 </button>
               </div>
             </li>
@@ -224,12 +225,12 @@ export default function UploadGalleryPage() {
       >
         {loading ? (
           <>
-            <Loader2Icon className="h-4 w-4 animate-spin" aria-hidden="true" />
+            <HugeIcon icon={LoaderCircle} className="h-4 w-4 animate-spin" aria-hidden="true" />
             Uploading...
           </>
         ) : (
           <>
-            <ImageUpIcon className="h-4 w-4" aria-hidden="true" />
+            <HugeIcon icon={ImageUpIcon} className="h-4 w-4" aria-hidden="true" />
             Upload Image
           </>
         )}

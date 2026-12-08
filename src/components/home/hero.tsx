@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef } from 'react'
+import Link from 'next/link'
 import useSound from 'use-sound'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import About from './about'
@@ -154,15 +155,13 @@ export default function Hero() {
         <div className="text-muted-foreground text-sm sm:text-base">
           <p>
             Want to connect with me?{' '}
-            <a
-              href="https://nsmail.vercel.app/"
+            <Link
+              href="/contact"
               className="text-primary hover:text-primary focus-visible:ring-primary dark:focus-visible:ring-offset-background rounded-sm px-1 underline underline-offset-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Send a message (opens in new tab)"
+              aria-label="Open the contact form"
             >
               Send a Hi
-            </a>
+            </Link>
           </p>
         </div>
       </AnimationContainer>

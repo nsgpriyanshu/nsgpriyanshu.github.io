@@ -9,7 +9,8 @@ import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
 import AnimationContainer from '@/components/global/animation-container'
 import Wrapper from '@/components/global/wrapper'
-import { UserPlus } from 'lucide-react'
+import { UserPlus } from '@hugeicons/core-free-icons'
+import HugeIcon from '@/components/ui/huge-icon'
 import { useAppHaptics } from '@/hooks/use-app-haptics'
 
 export default function SignUp() {
@@ -147,7 +148,7 @@ export default function SignUp() {
                 type="submit"
                 className="bg-primary/10 hover:bg-primary/20 text-foreground border-primary/20 border backdrop-blur-sm transition-colors"
               >
-                <UserPlus className="mr-2 h-4 w-4" aria-hidden="true" />
+                <HugeIcon icon={UserPlus} className="mr-2 h-4 w-4" aria-hidden="true" />
                 Create Account
               </Button>
 

@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { ArrowLeft, ClockIcon, Copy, PenToolIcon } from 'lucide-react'
+import { ArrowLeft, Clock, Copy, PenTool } from '@hugeicons/core-free-icons'
+import HugeIcon from '@/components/ui/huge-icon'
 import AnimationContainer from '@/components/global/animation-container'
 import MagneticTag from '@/components/ui/magnetic-tag'
 import BlogLikeButton from '@/components/blog/blog-like-button'
@@ -118,7 +119,7 @@ export default function BlogPostPage({ blog }: { blog: BlogPost }) {
             className="text-foreground mb-6 flex items-center gap-2 text-sm font-medium hover:underline"
             aria-label="Return to the blog listing"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <HugeIcon icon={ArrowLeft} className="h-4 w-4" aria-hidden="true" />
             Return to Blog
           </button>
 
@@ -165,7 +166,7 @@ export default function BlogPostPage({ blog }: { blog: BlogPost }) {
                 {format(new Date(blog.created_at), 'dd MMM yyyy')}
               </time>
               <span className="inline-flex items-center gap-1">
-                <ClockIcon className="h-4 w-4" aria-hidden="true" />
+                <HugeIcon icon={Clock} className="h-4 w-4" aria-hidden="true" />
                 {readingTimeFromHtml(blog.content)}
               </span>
               <button
@@ -173,7 +174,7 @@ export default function BlogPostPage({ blog }: { blog: BlogPost }) {
                 onClick={copyLink}
                 className="hover:text-primary inline-flex items-center gap-1"
               >
-                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                <HugeIcon icon={Copy} className="h-3.5 w-3.5" aria-hidden="true" />
                 Copy link
               </button>
             </div>
@@ -206,7 +207,7 @@ export default function BlogPostPage({ blog }: { blog: BlogPost }) {
           <hr className="border-primary/10 my-6 border-t" aria-hidden="true" />
 
           <footer className="text-muted-foreground flex items-center gap-2 text-sm">
-            <PenToolIcon className="h-4 w-4" aria-hidden="true" />
+            <HugeIcon icon={PenTool} className="h-4 w-4" aria-hidden="true" />
             <span className="text-foreground flex items-center gap-1 font-medium">
               {blog.author_name || 'Anonymous'}
               <RiVerifiedBadgeFill className="text-primary h-4 w-4" aria-hidden="true" />
