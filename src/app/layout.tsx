@@ -32,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `${geistMono.variable} dark:text-foreground dark:bg-background max-h-screen overflow-x-hidden font-mono antialiased`,
         )}
       >
+        <Analytics/>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
