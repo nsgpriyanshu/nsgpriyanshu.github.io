@@ -9,6 +9,7 @@ import { generateMetadata, siteConfig } from '@/shared/lib'
 import { ThemeProvider } from 'next-themes'
 import { Geist_Mono } from 'next/font/google'
 import { Toaster } from 'sonner'
+import { Analytics } from "@vercel/analytics/next"
 
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
